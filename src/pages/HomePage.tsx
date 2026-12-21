@@ -81,7 +81,7 @@ export function HomePage() {
               return (
                 <Link
                   key={loc.id}
-                  to={`/the-gioi#${loc.id}`}
+                  to={`/world#${loc.id}`}
                   className="group grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12"
                 >
                   <div
@@ -177,7 +177,7 @@ export function HomePage() {
                 </div>
 
                 <Link
-                  to="/nhan-vat"
+                  to="/character"
                   className="relative inline-flex h-[76px] w-[270px] items-center justify-center transition-transform hover:scale-105 sm:h-[85px] sm:w-[306px]"
                 >
                   <img
@@ -305,7 +305,7 @@ export function HomePage() {
                 Đóng
               </button>
               <Link
-                to="/dang-ky"
+                to="/register"
                 onClick={() => setDownloadModalOpen(false)}
                 className="rounded-xl bg-[#E4542E] px-6 py-2.5 text-sm font-bold text-black transition hover:bg-[#ff6a42]"
               >

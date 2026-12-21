@@ -24,7 +24,7 @@ export interface RobotAnatomyPart {
 }
 
 export interface RobotData {
-  slug: 'navie' | 'don-rac' | 'cua' | 'ong';
+  slug: 'navie' | 'trash-robot' | 'crab-robot' | 'bee-robot';
   name: string;
   heroTitle: string;
   navLabel: string;
@@ -58,7 +58,7 @@ export interface MissionItem {
 
 export const WORLD_LOCATIONS: WorldLocation[] = [
   {
-    id: 'cay-cau-cu',
+    id: 'old-bridge',
     name: 'Cây Cầu Cũ',
     color: '#FFFFFF',
     description:
@@ -72,7 +72,7 @@ export const WORLD_LOCATIONS: WorldLocation[] = [
     worldHeaderAlign: 'right',
   },
   {
-    id: 'cho-cu',
+    id: 'old-market',
     name: 'Chợ Cũ',
     color: '#FF9A68',
     description:
@@ -86,7 +86,7 @@ export const WORLD_LOCATIONS: WorldLocation[] = [
     worldHeaderAlign: 'left',
   },
   {
-    id: 'ga-tau-cu',
+    id: 'old-station',
     name: 'Ga Tàu Cũ',
     color: '#63C7E6',
     description:
@@ -100,7 +100,7 @@ export const WORLD_LOCATIONS: WorldLocation[] = [
     worldHeaderAlign: 'right',
   },
   {
-    id: 'do-thi-bo-hoang',
+    id: 'abandoned-city',
     name: 'Đô Thị Bỏ Hoang',
     color: '#F8D788',
     description:
@@ -170,7 +170,7 @@ export const ROBOTS: RobotData[] = [
     ],
   },
   {
-    slug: 'don-rac',
+    slug: 'trash-robot',
     name: 'Robot Dọn Rác',
     heroTitle: 'ROBOT DỌN RÁC',
     navLabel: 'Robot Dọn rác',
@@ -214,7 +214,7 @@ export const ROBOTS: RobotData[] = [
     ],
   },
   {
-    slug: 'cua',
+    slug: 'crab-robot',
     name: 'Robot Cua',
     heroTitle: 'ROBOT CUA',
     navLabel: 'Robot Cua',
@@ -229,7 +229,7 @@ export const ROBOTS: RobotData[] = [
       'Robot Cua được thiết kế với 6 chân cơ khí linh hoạt cùng cặp càng kẹp chắc chắn, giúp di chuyển qua các khu vực đổ nát, cầu sập và hỗ trợ dọn dẹp vật cản nặng trên hành trình khôi phục Trái Đất.',
   },
   {
-    slug: 'ong',
+    slug: 'bee-robot',
     name: 'Robot Ong',
     heroTitle: 'ROBOT ONG',
     navLabel: 'Robot Ong',

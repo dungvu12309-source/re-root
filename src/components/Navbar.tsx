@@ -10,10 +10,10 @@ interface NavLinkItem {
 
 const NAV_ITEMS: NavLinkItem[] = [
   { label: 'Trang chủ', to: '/', match: (p) => p === '/' },
-  { label: 'Nhân vật', to: '/nhan-vat', match: (p) => p.startsWith('/nhan-vat') },
-  { label: 'Thế giới', to: '/the-gioi', match: (p) => p.startsWith('/the-gioi') },
+  { label: 'Nhân vật', to: '/character', match: (p) => p.startsWith('/character') },
+  { label: 'Thế giới', to: '/world', match: (p) => p.startsWith('/world') },
   { label: 'Robot', to: '/robot/navie', match: (p) => p.startsWith('/robot') },
-  { label: 'Đăng ký', to: '/dang-ky', match: (p) => p.startsWith('/dang-ky') },
+  { label: 'Đăng ký', to: '/register', match: (p) => p.startsWith('/register') },
 ];
 
 export function Navbar() {

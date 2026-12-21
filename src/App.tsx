@@ -12,11 +12,11 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/nhan-vat" element={<CharacterPage />} />
-          <Route path="/the-gioi" element={<WorldPage />} />
+          <Route path="/character" element={<CharacterPage />} />
+          <Route path="/world" element={<WorldPage />} />
           <Route path="/robot" element={<Navigate to="/robot/navie" replace />} />
           <Route path="/robot/:slug" element={<RobotPage />} />
-          <Route path="/dang-ky" element={<RegisterPage />} />
+          <Route path="/register" element={<RegisterPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
