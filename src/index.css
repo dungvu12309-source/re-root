@@ -1,1 +1,25 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", sans-serif;
+  --font-alt: "Montserrat Alternates", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+
+  --color-brand-orange: #E4542E;
+  --color-brand-peach: #FF9A68;
+  --color-brand-cyan: #63C7E6;
+  --color-brand-gold: #F8D788;
+  --color-brand-blue: #7DB3FF;
+  --color-brand-green: #93DC7C;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
