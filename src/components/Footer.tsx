@@ -17,12 +17,12 @@ export function Footer() {
       <div className="pointer-events-none absolute inset-0 bg-black/55" />
 
       <div className="relative z-10 mx-auto max-w-[1920px] px-6 pt-16 pb-8 lg:px-16 2xl:px-[232px] 2xl:pt-[218px]">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-3 lg:gap-8">
-          <div className="space-y-5">
-            <h3 className="text-xl font-semibold text-white lg:text-2xl">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-3">
+          <div className="order-2 mx-auto w-full max-w-md space-y-5 border-t border-white/50 pt-8 lg:order-1 lg:mx-0 lg:max-w-none lg:border-t-0 lg:pt-0">
+            <h3 className="text-center text-xl font-semibold text-white lg:text-left lg:text-2xl">
               Thông tin liên hệ
             </h3>
-            <ul className="space-y-4 text-sm font-medium text-white/95 lg:text-base 2xl:text-lg">
+            <ul className="mx-auto w-fit max-w-full space-y-4 text-sm font-medium text-white/95 lg:mx-0 lg:w-full lg:text-base 2xl:text-lg">
               <li className="flex items-start gap-3">
                 <img
                   src="/assets/common/icon-place.svg"
@@ -57,7 +57,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="flex justify-center">
+          <div className="order-1 flex justify-center lg:order-2">
             <img
               src="/assets/common/logo-nav.png"
               alt="RE-ROOT"
@@ -65,12 +65,12 @@ export function Footer() {
             />
           </div>
 
-          <div className="flex flex-col items-start space-y-6 lg:items-end">
+          <div className="order-3 mx-auto flex w-full max-w-md flex-col items-center space-y-6 border-t border-white/50 pt-8 text-center lg:mx-0 lg:max-w-none lg:items-end lg:border-t-0 lg:pt-0 lg:text-left">
             <div className="space-y-5">
               <h3 className="text-xl font-semibold text-white lg:text-2xl">
                 Theo dõi chúng tôi
               </h3>
-              <div className="flex items-center gap-8">
+              <div className="flex items-center justify-center gap-8 lg:justify-start">
                 {SOCIAL_LINKS.map((item) => (
                   <a
                     key={item.name}
@@ -78,7 +78,7 @@ export function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={item.name}
-                    className="transition-transform hover:scale-110 opacity-90 hover:opacity-100"
+                    className="opacity-90 transition-transform hover:scale-110 hover:opacity-100"
                   >
                     <img src={item.icon} alt={item.name} className="h-7 w-7 object-contain" />
                   </a>
@@ -88,7 +88,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 pt-6 text-center font-poppins text-sm font-medium text-[#DFDFDF] lg:mt-24 lg:text-base 2xl:text-lg">
+        <div className="mt-12 pt-6 text-center font-poppins text-sm font-medium text-[#DFDFDF] lg:mt-24 lg:text-base 2xl:text-lg">
           Copyright © 2026 RE-ROOT. All rights reserved
         </div>
       </div>

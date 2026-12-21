@@ -68,6 +68,22 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* 2.5 Showcase / Trailer Slot (Rectangle 99) */}
+      <section className="bg-black py-16 lg:py-24">
+        <div className="mx-auto max-w-[1558px] px-6">
+          <div className="relative aspect-video w-full overflow-hidden rounded-[32px] border border-white/15 bg-black shadow-2xl lg:rounded-[51px]">
+            <iframe
+              src="https://www.youtube.com/embed/3Jch7bbC41Q?rel=0"
+              title="RE:ROOT Official Trailer"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              className="h-full w-full border-0"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* 3. Bối Cảnh Trong Game */}
       <section className="bg-black py-24 lg:py-32">
         <div className="mx-auto max-w-[1920px] px-6 lg:px-20 2xl:px-[168px]">
@@ -142,14 +158,20 @@ export function HomePage() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             {/* Character Portrait + White Circle Backdrop */}
             <div className="relative flex justify-center lg:col-span-5">
-              <div className="relative flex w-full max-w-[460px] items-center justify-center">
-                <div className="h-72 w-72 rounded-full bg-white sm:h-96 sm:w-96 2xl:h-[474px] 2xl:w-[474px]" />
+              <div className="relative w-full max-w-[520px]">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 top-[17%] z-0 aspect-square w-[56%] -translate-x-1/2 rounded-full bg-white shadow-2xl"
+                />
                 <img
                   src="/assets/home/rootkeeper-char.png"
                   alt="Root Keeper"
-                  className="relative z-10 -mt-10 w-[88%] max-w-[520px] object-contain drop-shadow-2xl"
+                  className="relative z-10 w-full object-contain drop-shadow-2xl"
                 />
-                <div className="absolute bottom-2 h-10 w-64 rounded-full bg-black/45 blur-[5px]" />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-[6%] left-1/2 z-0 h-10 w-[52%] -translate-x-1/2 rounded-full bg-black/50 blur-[6px]"
+                />
               </div>
             </div>
 

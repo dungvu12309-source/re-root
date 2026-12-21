@@ -56,6 +56,16 @@ export interface MissionItem {
   image: string;
 }
 
+export interface NewsItem {
+  id: string;
+  title: string;
+  image: string;
+  variant: 'welcome' | 'card';
+  imageClassName?: string;
+  summary: string;
+  details: string[];
+}
+
 export const WORLD_LOCATIONS: WorldLocation[] = [
   {
     id: 'old-bridge',
@@ -308,5 +318,48 @@ export const CHARACTER_MISSIONS: MissionItem[] = [
     id: 'sort',
     title: 'Phân loại rác',
     image: '/assets/character/mission-sort.png',
+  },
+];
+
+export const NEWS_ITEMS: NewsItem[] = [
+  {
+    id: 'welcome',
+    title: 'CHÀO MỪNG ĐẾN VỚI RE:ROOT !',
+    image: '/assets/news/news-welcome.png',
+    variant: 'welcome',
+    summary:
+      'Chào mừng bạn đến với hành trình khôi phục Trái Đất cùng Root Keeper và người bạn đồng hành AI Navie.',
+    details: [
+      'Khám phá 4 khu vực hậu tận thế: Cây Cầu Cũ, Chợ Cũ, Ga Tàu Cũ và Đô Thị Bỏ Hoang.',
+      'Thu thập hạt giống, phân loại rác tái chế và đánh thức hệ sinh thái đang ngủ yên.',
+      'Đồng hành cùng đội ngũ robot chuyên biệt: Navie, Robot Dọn Rác, Robot Cua và Robot Ong.',
+    ],
+  },
+  {
+    id: 'schedule',
+    title: 'LỊCH RA MẮT DỰ KIẾN',
+    image: '/assets/news/news-schedule.png',
+    variant: 'card',
+    imageClassName: 'object-bottom',
+    summary:
+      'Lộ trình phát hành các phiên bản thử nghiệm và bản chính thức của RE:ROOT trên nền tảng PC.',
+    details: [
+      'Quý 2/2026: Mở đăng ký sớm & phát hành bản Alpha Test nội bộ.',
+      'Quý 3/2026: Closed Beta dành cho người chơi đã đăng ký email nhận thông tin.',
+      'Quý 4/2026: Ra mắt chính thức phiên bản PC với đầy đủ 4 chương thế giới.',
+    ],
+  },
+  {
+    id: 'rewards',
+    title: 'PHẦN QUÀ RA MẮT !',
+    image: '/assets/news/news-rewards.png',
+    variant: 'card',
+    summary:
+      'Những phần quà đặc biệt dành riêng cho cộng đồng Root Keeper đăng ký sớm trước ngày ra mắt.',
+    details: [
+      'Trang phục Áo Choàng Tiên Phong độc quyền cho Root Keeper.',
+      'Bộ skin phát sáng xanh ngọc dành cho robot đồng hành Navie.',
+      'Gói hạt giống hiếm mở khóa sớm tại khu vực Cây Cầu Cũ.',
+    ],
   },
 ];

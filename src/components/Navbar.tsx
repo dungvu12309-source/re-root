@@ -13,6 +13,7 @@ const NAV_ITEMS: NavLinkItem[] = [
   { label: 'Nhân vật', to: '/character', match: (p) => p.startsWith('/character') },
   { label: 'Thế giới', to: '/world', match: (p) => p.startsWith('/world') },
   { label: 'Robot', to: '/robot/navie', match: (p) => p.startsWith('/robot') },
+  { label: 'Bảng tin', to: '/news', match: (p) => p.startsWith('/news') },
   { label: 'Đăng ký', to: '/register', match: (p) => p.startsWith('/register') },
 ];
 
@@ -43,7 +44,7 @@ export function Navbar() {
           />
         </Link>
 
-        <nav className="hidden h-full items-stretch md:flex md:gap-4 lg:gap-10 2xl:gap-[88px]">
+        <nav className="hidden h-full items-stretch md:flex md:gap-2 lg:gap-5 xl:gap-8 2xl:gap-12">
           {NAV_ITEMS.map((item) => {
             const isActive = item.match(pathname);
 
@@ -60,7 +61,7 @@ export function Navbar() {
                     type="button"
                     onClick={() => setRobotOpen((prev) => !prev)}
                     aria-expanded={robotOpen}
-                    className={`flex h-full cursor-pointer items-center justify-center px-6 lg:px-8 2xl:w-[200px] font-medium text-lg lg:text-xl 2xl:text-2xl transition-colors ${
+                    className={`flex h-full cursor-pointer items-center justify-center px-4 lg:px-6 2xl:w-[190px] font-bold text-base lg:text-lg xl:text-xl 2xl:text-2xl whitespace-nowrap transition-colors ${
                       isActive
                         ? 'bg-[#E4542E] text-black'
                         : 'text-white hover:text-[#E4542E]'
@@ -98,7 +99,7 @@ export function Navbar() {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`flex h-full items-center justify-center px-6 lg:px-8 2xl:w-[200px] font-medium text-lg lg:text-xl 2xl:text-2xl transition-colors ${
+                className={`flex h-full items-center justify-center px-4 lg:px-6 2xl:w-[190px] font-bold text-base lg:text-lg xl:text-xl 2xl:text-2xl whitespace-nowrap transition-colors ${
                   isActive
                     ? 'bg-[#E4542E] text-black'
                     : 'text-white hover:text-[#E4542E]'
