@@ -344,9 +344,9 @@ export const NEWS_ITEMS: NewsItem[] = [
     summary:
       'Lộ trình phát hành các phiên bản thử nghiệm và bản chính thức của RE:ROOT trên nền tảng PC.',
     details: [
-      'Quý 2/2026: Mở đăng ký sớm & phát hành bản Alpha Test nội bộ.',
-      'Quý 3/2026: Closed Beta dành cho người chơi đã đăng ký email nhận thông tin.',
-      'Quý 4/2026: Ra mắt chính thức phiên bản PC với đầy đủ 4 chương thế giới.',
+      'Quý 2/2027: Mở đăng ký sớm & phát hành bản Alpha Test nội bộ.',
+      'Quý 3/2027: Closed Beta dành cho người chơi đã đăng ký email nhận thông tin.',
+      'Quý 4/2027: Ra mắt chính thức phiên bản PC với đầy đủ 4 chương thế giới.',
     ],
   },
   {
