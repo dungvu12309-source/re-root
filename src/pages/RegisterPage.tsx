@@ -100,10 +100,9 @@ export function RegisterPage() {
                         setErrors((prev) => ({ ...prev, fullName: undefined }));
                       }
                     }}
-                    placeholder="Trần Quốc Khánh"
-                    className={`h-13 w-full rounded-xl border bg-white/[0.07] pl-11 pr-4 text-base text-white placeholder:text-white/35 transition focus:border-[#E4542E] focus:bg-white/[0.1] focus:outline-none focus:ring-2 focus:ring-[#E4542E]/30 ${
-                      errors.fullName ? 'border-[#FF9A68]' : 'border-white/15'
-                    }`}
+                    placeholder="Nhập họ và tên..."
+                    className={`h-13 w-full rounded-xl border bg-white/[0.07] pl-11 pr-4 text-base text-white placeholder:text-white/35 transition focus:border-[#E4542E] focus:bg-white/[0.1] focus:outline-none focus:ring-2 focus:ring-[#E4542E]/30 ${errors.fullName ? 'border-[#FF9A68]' : 'border-white/15'
+                      }`}
                   />
                 </div>
                 {errors.fullName && (
@@ -145,10 +144,9 @@ export function RegisterPage() {
                         setErrors((prev) => ({ ...prev, email: undefined }));
                       }
                     }}
-                    placeholder="quockhanh2004@gmail.com"
-                    className={`h-13 w-full rounded-xl border bg-white/[0.07] pl-11 pr-4 text-base text-white placeholder:text-white/35 transition focus:border-[#E4542E] focus:bg-white/[0.1] focus:outline-none focus:ring-2 focus:ring-[#E4542E]/30 ${
-                      errors.email ? 'border-[#FF9A68]' : 'border-white/15'
-                    }`}
+                    placeholder="Nhập email"
+                    className={`h-13 w-full rounded-xl border bg-white/[0.07] pl-11 pr-4 text-base text-white placeholder:text-white/35 transition focus:border-[#E4542E] focus:bg-white/[0.1] focus:outline-none focus:ring-2 focus:ring-[#E4542E]/30 ${errors.email ? 'border-[#FF9A68]' : 'border-white/15'
+                      }`}
                   />
                 </div>
                 {errors.email && (
