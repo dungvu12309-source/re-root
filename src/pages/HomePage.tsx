@@ -83,14 +83,16 @@ export function HomePage() {
       {/* 2.5 Showcase / Trailer Slot (Rectangle 99) */}
       <section className="bg-black py-10 md:py-16 lg:py-24">
         <div className="mx-auto max-w-[1558px] px-5 sm:px-6">
-          <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl md:rounded-[32px] lg:rounded-[51px]">
+          <div className="relative h-0 w-full overflow-hidden rounded-2xl border border-white/15 bg-black pb-[56.25%] shadow-2xl md:rounded-[32px] lg:rounded-[51px]">
             <iframe
               src="https://www.youtube.com/embed/3Jch7bbC41Q?rel=0"
               title="RE-ROOT Official Trailer"
+              width="100%"
+              height="100%"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
-              className="h-full w-full border-0"
+              className="absolute top-0 left-0 h-full w-full border-0"
             />
           </div>
         </div>
