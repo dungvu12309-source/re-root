@@ -8,12 +8,7 @@ const SOCIAL_LINKS = [
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-black text-white">
-      <img
-        src="/assets/common/footer-bg-2ba294.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover blur-[2.5px]"
-      />
+
       <div className="pointer-events-none absolute inset-0 bg-black/55" />
 
       <div className="relative z-10 mx-auto max-w-[1920px] px-6 pt-10 pb-6 lg:px-14 lg:pt-12 lg:pb-6 2xl:px-[160px]">
