@@ -17,9 +17,9 @@ export function RobotPage() {
   const nextRobot = ROBOTS[(currentIdx + 1) % ROBOTS.length];
 
   return (
-    <div className="bg-black text-white pt-20 lg:pt-24">
+    <div className="bg-black text-white pt-14 sm:pt-16 md:pt-20 lg:pt-24">
       {/* 1. Hero Section */}
-      <section className="relative flex min-h-[60vh] items-center overflow-hidden lg:min-h-[820px] 2xl:min-h-[1080px]">
+      <section className="relative flex min-h-[240px] items-center overflow-hidden sm:min-h-[340px] md:min-h-[60vh] lg:min-h-[820px] 2xl:min-h-[1080px]">
         <img
           src={robot.heroImage}
           alt={robot.name}
@@ -32,20 +32,20 @@ export function RobotPage() {
               'linear-gradient(270deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.92) 70%, #000000 100%)',
           }}
         />
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black to-transparent md:h-28" />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1920px] px-6 py-20 lg:px-20 2xl:px-[190px]">
-          <div className="max-w-2xl space-y-6">
+        <div className="relative z-10 mx-auto w-full max-w-[1920px] px-5 py-10 sm:px-8 md:py-20 lg:px-20 2xl:px-[190px]">
+          <div className="max-w-[55%] space-y-2 sm:max-w-xl sm:space-y-4 md:max-w-2xl md:space-y-6">
             <h1
-              className="text-4xl font-semibold tracking-tight sm:text-6xl lg:text-7xl 2xl:text-[96px] 2xl:leading-[96px]"
+              className="text-xl font-semibold tracking-tight sm:text-4xl md:text-6xl lg:text-7xl 2xl:text-[96px] 2xl:leading-[96px]"
               style={{ color: robot.accentColor }}
             >
               {robot.heroTitle}
             </h1>
 
-            <ul className="space-y-2 text-xl font-semibold text-white sm:text-3xl lg:text-4xl 2xl:text-[48px] 2xl:leading-[68px]">
+            <ul className="space-y-1 text-xs font-semibold text-white sm:space-y-1.5 sm:text-base md:space-y-2 md:text-3xl lg:text-4xl 2xl:text-[48px] 2xl:leading-[68px]">
               {robot.features.map((feat) => (
-                <li key={feat} className="flex items-start gap-3">
+                <li key={feat} className="flex items-start gap-2 md:gap-3">
                   <span>•</span>
                   <span>{feat}</span>
                 </li>
@@ -59,12 +59,12 @@ export function RobotPage() {
           type="button"
           onClick={() => navigate(`/robot/${prevRobot.slug}`)}
           aria-label={`Xem ${prevRobot.name}`}
-          className="absolute left-3 top-1/2 z-20 -translate-y-1/2 cursor-pointer p-2 opacity-80 transition hover:scale-110 hover:opacity-100 md:left-[47%]"
+          className="absolute left-[47%] top-1/2 z-20 -translate-y-1/2 cursor-pointer p-1.5 opacity-85 transition hover:scale-110 hover:opacity-100 md:p-2"
         >
           <img
             src="/assets/common/arrow-left.svg"
             alt=""
-            className="h-14 w-auto sm:h-24 lg:h-32 2xl:h-[150px]"
+            className="h-8 w-auto sm:h-14 md:h-24 lg:h-32 2xl:h-[150px]"
           />
         </button>
 
@@ -72,18 +72,18 @@ export function RobotPage() {
           type="button"
           onClick={() => navigate(`/robot/${nextRobot.slug}`)}
           aria-label={`Xem ${nextRobot.name}`}
-          className="absolute right-3 top-1/2 z-20 -translate-y-1/2 cursor-pointer p-2 opacity-80 transition hover:scale-110 hover:opacity-100 lg:right-[5%]"
+          className="absolute right-[4%] top-1/2 z-20 -translate-y-1/2 cursor-pointer p-1.5 opacity-85 transition hover:scale-110 hover:opacity-100 md:right-[5%] md:p-2"
         >
           <img
             src="/assets/common/arrow-right.svg"
             alt=""
-            className="h-14 w-auto sm:h-24 lg:h-32 2xl:h-[150px]"
+            className="h-8 w-auto sm:h-14 md:h-24 lg:h-32 2xl:h-[150px]"
           />
         </button>
       </section>
 
       {/* 2. Anatomy & Preview Section */}
-      <section className="relative overflow-hidden py-20 lg:py-28">
+      <section className="relative overflow-hidden py-10 md:py-20 lg:py-28">
         <img
           src="/assets/common/bg-dark-texture.png"
           alt=""
@@ -91,118 +91,92 @@ export function RobotPage() {
           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80"
         />
 
-        <div className="relative z-10 mx-auto max-w-[1920px] px-4 lg:px-0">
+        <div className="relative z-10 mx-auto max-w-[1920px]">
           {robot.centerImage && robot.anatomyParts ? (
             <>
-              {/* Desktop Proportional Anatomy Stage */}
-              <div className="hidden lg:block">
-                <div className="relative mx-auto w-full max-w-[1920px] aspect-[1920/1100]">
-                  {/* Inline Connector SVG Lines */}
-                  <svg
-                    viewBox="0 0 1920 1100"
-                    className="pointer-events-none absolute inset-0 h-full w-full"
-                    fill="none"
-                  >
-                    {robot.anatomyParts.map((part) => {
-                      if (part.polylinePoints) {
-                        return (
-                          <polyline
-                            key={part.id}
-                            points={part.polylinePoints}
-                            stroke="#FFFFFF"
-                            strokeWidth={2}
-                          />
-                        );
-                      }
-                      if (part.lineCoords) {
-                        return (
-                          <line
-                            key={part.id}
-                            x1={part.lineCoords.x1}
-                            y1={part.lineCoords.y1}
-                            x2={part.lineCoords.x2}
-                            y2={part.lineCoords.y2}
-                            stroke="#FFFFFF"
-                            strokeWidth={2}
-                          />
-                        );
-                      }
-                      return null;
-                    })}
-                  </svg>
-
-                  {/* Center Robot Cutout */}
-                  <img
-                    src={robot.centerImage}
-                    alt={robot.name}
-                    className={`pointer-events-none absolute object-contain ${
-                      robot.slug === 'navie'
-                        ? 'left-[31.9%] top-[20.8%] w-[35.9%]'
-                        : 'left-[31.7%] top-[20.3%] w-[36.6%]'
-                    }`}
-                  />
-
-                  {/* Circular Detail Thumbnails + Labels */}
-                  {robot.anatomyParts.map((part) => (
-                    <div
-                      key={part.id}
-                      style={{ left: part.circleLeft, top: part.circleTop }}
-                      className="absolute w-[15.6%]"
-                    >
-                      {part.labelPosition === 'above' && (
-                        <p className="mb-3 text-center text-base font-semibold text-white xl:text-xl 2xl:text-[32px] 2xl:leading-tight">
-                          {part.label}
-                        </p>
-                      )}
-                      <div className="aspect-square w-full overflow-hidden rounded-full shadow-2xl">
-                        <img
-                          src={part.image}
-                          alt={part.label}
-                          className="h-full w-full object-cover"
+              {/* Proportional Anatomy Stage (All Viewports — matches Mobile 4130:1109 & 4130:1276 + Desktop) */}
+              <div className="relative mx-auto aspect-[1920/1100] w-full max-w-[1920px]">
+                {/* Inline Connector SVG Lines */}
+                <svg
+                  viewBox="0 0 1920 1100"
+                  className="pointer-events-none absolute inset-0 h-full w-full"
+                  fill="none"
+                >
+                  {robot.anatomyParts.map((part) => {
+                    if (part.polylinePoints) {
+                      return (
+                        <polyline
+                          key={part.id}
+                          points={part.polylinePoints}
+                          stroke="#FFFFFF"
+                          strokeWidth={2}
                         />
-                      </div>
-                      {part.labelPosition === 'below' && (
-                        <p className="mt-3 text-center text-base font-semibold text-white xl:text-xl 2xl:text-[32px] 2xl:leading-tight">
-                          {part.label}
-                        </p>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
+                      );
+                    }
+                    if (part.lineCoords) {
+                      return (
+                        <line
+                          key={part.id}
+                          x1={part.lineCoords.x1}
+                          y1={part.lineCoords.y1}
+                          x2={part.lineCoords.x2}
+                          y2={part.lineCoords.y2}
+                          stroke="#FFFFFF"
+                          strokeWidth={2}
+                        />
+                      );
+                    }
+                    return null;
+                  })}
+                </svg>
 
-              {/* Mobile / Tablet Anatomy Grid */}
-              <div className="space-y-10 px-4 lg:hidden">
+                {/* Center Robot Cutout */}
                 <img
                   src={robot.centerImage}
                   alt={robot.name}
-                  className="mx-auto w-72 object-contain sm:w-96"
+                  className={`pointer-events-none absolute object-contain ${
+                    robot.slug === 'navie'
+                      ? 'left-[31.9%] top-[20.8%] w-[35.9%]'
+                      : 'left-[31.7%] top-[20.3%] w-[36.6%]'
+                  }`}
                 />
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                  {robot.anatomyParts.map((part) => (
-                    <div
-                      key={part.id}
-                      className="flex flex-col items-center gap-4 rounded-2xl border border-white/15 bg-black/60 p-5 text-center"
-                    >
+
+                {/* Circular Detail Thumbnails + Labels */}
+                {robot.anatomyParts.map((part) => (
+                  <div
+                    key={part.id}
+                    style={{ left: part.circleLeft, top: part.circleTop }}
+                    className="absolute w-[15.6%]"
+                  >
+                    {part.labelPosition === 'above' && (
+                      <p className="mb-1 text-center text-[9px] font-semibold leading-tight text-white sm:text-xs md:mb-3 md:text-sm lg:text-base xl:text-xl 2xl:text-[32px]">
+                        {part.label}
+                      </p>
+                    )}
+                    <div className="aspect-square w-full overflow-hidden rounded-full shadow-2xl">
                       <img
                         src={part.image}
                         alt={part.label}
-                        className="h-40 w-40 rounded-full object-cover"
+                        className="h-full w-full object-cover"
                       />
-                      <p className="text-lg font-semibold text-white">{part.label}</p>
                     </div>
-                  ))}
-                </div>
+                    {part.labelPosition === 'below' && (
+                      <p className="mt-1 text-center text-[9px] font-semibold leading-tight text-white sm:text-xs md:mt-3 md:text-sm lg:text-base xl:text-xl 2xl:text-[32px]">
+                        {part.label}
+                      </p>
+                    )}
+                  </div>
+                ))}
               </div>
 
               {/* Video / Trailer Preview Card */}
               {robot.videoImage && (
-                <div className="mx-auto mt-16 max-w-[1422px] px-4 lg:mt-24">
+                <div className="mx-auto mt-10 w-[84%] max-w-[1422px] sm:w-[90%] md:mt-16 md:w-full md:px-6 lg:mt-24">
                   <button
                     type="button"
                     onClick={() => setVideoModalOpen(true)}
                     aria-label={`Xem giới thiệu ${robot.name}`}
-                    className="group relative block w-full cursor-pointer overflow-hidden rounded-[20px] shadow-[5px_6px_20px_rgba(0,0,0,0.5)]"
+                    className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl shadow-[5px_6px_20px_rgba(0,0,0,0.5)] md:rounded-[20px]"
                   >
                     <img
                       src={robot.videoImage}
@@ -212,7 +186,7 @@ export function RobotPage() {
                     <div className="absolute inset-0 flex items-center justify-center bg-black/15 transition group-hover:bg-black/30">
                       <svg
                         viewBox="0 0 100 100"
-                        className="h-24 w-24 text-white/35 transition-transform duration-300 group-hover:scale-110 group-hover:text-white/60 sm:h-36 sm:w-36"
+                        className="h-12 w-12 text-white/35 transition-transform duration-300 group-hover:scale-110 group-hover:text-white/60 sm:h-20 sm:w-20 md:h-28 md:w-28 lg:h-36 lg:w-36"
                         fill="currentColor"
                       >
                         <polygon points="28,16 86,50 28,84" />
@@ -224,24 +198,24 @@ export function RobotPage() {
             </>
           ) : (
             /* Showcase Layout for Robot Cua & Robot Ong */
-            <div className="mx-auto max-w-5xl px-6 py-10">
-              <div className="grid grid-cols-1 items-center gap-10 rounded-[28px] border border-white/15 bg-black/70 p-8 backdrop-blur-sm md:grid-cols-2 lg:p-12">
+            <div className="mx-auto max-w-5xl px-5 py-6 md:px-6 md:py-10">
+              <div className="grid grid-cols-1 items-center gap-6 rounded-3xl border border-white/15 bg-black/70 p-6 backdrop-blur-sm md:grid-cols-2 md:gap-10 md:rounded-[28px] md:p-8 lg:p-12">
                 <img
                   src={robot.bannerImage}
                   alt={robot.name}
-                  className="mx-auto w-full max-w-md object-contain"
+                  className="mx-auto w-full max-w-xs object-contain md:max-w-md"
                 />
-                <div className="space-y-5">
+                <div className="space-y-4 md:space-y-5">
                   <h2
-                    className="text-3xl font-bold sm:text-4xl"
+                    className="text-2xl font-bold sm:text-3xl md:text-4xl"
                     style={{ color: robot.accentColor }}
                   >
                     {robot.name}
                   </h2>
-                  <p className="text-lg leading-relaxed text-white/90">
+                  <p className="text-sm leading-relaxed text-white/90 sm:text-base md:text-lg">
                     {robot.summary}
                   </p>
-                  <ul className="space-y-2 text-base font-medium text-white/80">
+                  <ul className="space-y-1.5 text-sm font-medium text-white/80 md:space-y-2 md:text-base">
                     {robot.features.map((feat) => (
                       <li key={feat}>• {feat}</li>
                     ))}

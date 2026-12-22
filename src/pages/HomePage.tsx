@@ -2,28 +2,35 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ROBOTS, WORLD_LOCATIONS } from '@/data/content';
 
+const MOBILE_ROBOT_BG: Record<string, string> = {
+  navie: '#E8F4FA',
+  'trash-robot': '#A6C3A1',
+  'crab-robot': '#F9BC9D',
+  'bee-robot': '#F8D788',
+};
+
 export function HomePage() {
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
 
   return (
     <div className="bg-black text-white">
       {/* 1. Hero Section */}
-      <section className="relative flex min-h-screen items-center overflow-hidden pt-20 lg:pt-24">
+      <section className="relative flex min-h-[260px] items-center overflow-hidden pt-14 sm:min-h-[380px] sm:pt-16 md:min-h-screen md:pt-20 lg:pt-24">
         <img
           src="/assets/home/hero-bg.png"
           alt="RE-ROOT Hero"
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black to-transparent md:h-32" />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1920px] px-6 py-24 lg:px-20 2xl:px-[200px]">
-          <div className="max-w-4xl space-y-10">
+        <div className="relative z-10 mx-auto w-full max-w-[1920px] px-6 py-12 sm:py-16 md:py-24 lg:px-20 2xl:px-[200px]">
+          <div className="max-w-4xl space-y-5 md:space-y-10">
             <h1 className="font-extrabold leading-[1.12] tracking-tight text-white">
-              <span className="block text-[clamp(2.4rem,5vw,6rem)]">
+              <span className="block text-[clamp(1.6rem,5vw,6rem)]">
                 Khám Phá Tàn Tích
               </span>
-              <span className="mt-2 block text-[clamp(1.75rem,3.3vw,4rem)]">
+              <span className="mt-1.5 block text-[clamp(1.15rem,3.3vw,4rem)] md:mt-2">
                 Tìm Lại Sự Sống
               </span>
             </h1>
@@ -31,13 +38,13 @@ export function HomePage() {
             <button
               type="button"
               onClick={() => setDownloadModalOpen(true)}
-              className="group inline-flex cursor-pointer items-center gap-5 rounded-[28px] border-2 border-white bg-black/25 px-7 py-4 text-xl font-medium text-white backdrop-blur-sm transition hover:bg-[#E4542E] hover:border-[#E4542E] hover:text-black sm:px-10 sm:py-5 sm:text-2xl lg:text-3xl"
+              className="group inline-flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-white bg-black/25 px-4 py-2 text-xs font-medium text-white backdrop-blur-sm transition hover:border-[#E4542E] hover:bg-[#E4542E] hover:text-black sm:gap-4 sm:px-6 sm:py-3 sm:text-base md:gap-5 md:rounded-[28px] md:px-10 md:py-5 md:text-2xl lg:text-3xl"
             >
               <span>Tải xuống cho PC</span>
               <img
                 src="/assets/common/icon-download.svg"
                 alt=""
-                className="h-8 w-8 object-contain transition group-hover:invert sm:h-11 sm:w-11"
+                className="h-4 w-4 object-contain transition group-hover:invert sm:h-6 sm:w-6 md:h-11 md:w-11"
               />
             </button>
           </div>
@@ -45,21 +52,26 @@ export function HomePage() {
       </section>
 
       {/* 2. Cốt Truyện RE:ROOT */}
-      <section className="relative flex min-h-[75vh] items-center overflow-hidden py-24 lg:min-h-[920px] lg:py-32">
+      <section className="relative flex min-h-[260px] items-center overflow-hidden py-12 sm:py-16 md:min-h-[75vh] md:py-24 lg:min-h-[920px] lg:py-32">
         <img
           src="/assets/home/story-bg.png"
           alt="Cốt Truyện RE:ROOT"
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-black/55" />
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black to-transparent md:h-28" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black to-transparent md:h-28" />
 
         <div className="relative z-10 mx-auto w-full max-w-[1920px] px-6 lg:px-20 2xl:px-[168px]">
-          <h2 className="mb-8 text-3xl font-bold text-[#E4542E] sm:text-5xl 2xl:text-[64px] 2xl:leading-[70px]">
+          <img
+            src="/assets/common/logo-nav.png"
+            alt="RE-ROOT"
+            className="mx-auto mb-3 h-7 w-auto object-contain sm:h-9 md:hidden"
+          />
+          <h2 className="mb-4 text-center text-xl font-bold uppercase text-[#E4542E] sm:text-3xl md:mb-8 md:text-left md:text-5xl md:normal-case 2xl:text-[64px] 2xl:leading-[70px]">
             Cốt Truyện RE:ROOT
           </h2>
-          <p className="max-w-[1583px] text-justify text-lg font-medium leading-relaxed text-white/95 sm:text-2xl lg:text-3xl 2xl:text-[40px] 2xl:leading-[70px]">
+          <p className="mx-auto max-w-[1583px] text-center text-xs font-medium leading-relaxed text-white/95 sm:text-sm md:mx-0 md:text-justify md:text-2xl lg:text-3xl 2xl:text-[40px] 2xl:leading-[70px]">
             Trong một tương lai hậu tận thế, ô nhiễm và sự cạn kiệt tài nguyên đã khiến
             Trái Đất trở nên hoang tàn, buộc nhân loại phải rời bỏ quê hương. Người Gieo
             Hạt cùng người bạn robot AI Navie bắt đầu hành trình khám phá thế giới, khôi
@@ -69,12 +81,12 @@ export function HomePage() {
       </section>
 
       {/* 2.5 Showcase / Trailer Slot (Rectangle 99) */}
-      <section className="bg-black py-16 lg:py-24">
-        <div className="mx-auto max-w-[1558px] px-6">
-          <div className="relative aspect-video w-full overflow-hidden rounded-[32px] border border-white/15 bg-black shadow-2xl lg:rounded-[51px]">
+      <section className="bg-black py-10 md:py-16 lg:py-24">
+        <div className="mx-auto max-w-[1558px] px-5 sm:px-6">
+          <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl md:rounded-[32px] lg:rounded-[51px]">
             <iframe
               src="https://www.youtube.com/embed/3Jch7bbC41Q?rel=0"
-              title="RE:ROOT Official Trailer"
+              title="RE-ROOT Official Trailer"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
@@ -85,13 +97,46 @@ export function HomePage() {
       </section>
 
       {/* 3. Bối Cảnh Trong Game */}
-      <section className="bg-black py-24 lg:py-32">
+      <section className="bg-black py-14 md:py-24 lg:py-32">
         <div className="mx-auto max-w-[1920px] px-6 lg:px-20 2xl:px-[168px]">
-          <h2 className="mb-16 text-3xl font-bold text-[#E4542E] sm:text-5xl 2xl:mb-24 2xl:text-[64px] 2xl:leading-[70px]">
+          <h2 className="mb-10 text-center text-xl font-bold uppercase text-[#E4542E] sm:text-3xl lg:mb-16 lg:text-left lg:text-5xl lg:normal-case 2xl:mb-24 2xl:text-[64px] 2xl:leading-[70px]">
             Bối Cảnh Trong Game
           </h2>
 
-          <div className="space-y-20 lg:space-y-28">
+          {/* Mobile Vertical Cards (4117:3) */}
+          <div className="mx-auto max-w-md space-y-10 lg:hidden">
+            {WORLD_LOCATIONS.map((loc) => (
+              <Link
+                key={loc.id}
+                to={`/world#${loc.id}`}
+                className="group block"
+              >
+                <div className="overflow-hidden rounded-2xl bg-[#4B4B4B] shadow-xl">
+                  <div className="aspect-video w-full overflow-hidden">
+                    <img
+                      src={loc.homeCardImage}
+                      alt={loc.name}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="py-2.5 text-center">
+                    <h3
+                      className="text-base font-bold sm:text-xl"
+                      style={{ color: loc.color }}
+                    >
+                      {loc.name}
+                    </h3>
+                  </div>
+                </div>
+                <p className="mt-3 px-2 text-xs font-light leading-relaxed text-white/90 sm:text-sm">
+                  {loc.description}
+                </p>
+              </Link>
+            ))}
+          </div>
+
+          {/* Desktop Alternating Rows */}
+          <div className="hidden space-y-20 lg:block lg:space-y-28">
             {WORLD_LOCATIONS.map((loc) => {
               const isImageLeft = loc.homeAlign === 'left';
               return (
@@ -105,7 +150,7 @@ export function HomePage() {
                       isImageLeft ? 'lg:order-1' : 'lg:order-2'
                     }`}
                   >
-                    <div className="overflow-hidden rounded-[24px] lg:rounded-[30px] shadow-[5px_7px_16px_rgba(0,0,0,0.45)]">
+                    <div className="overflow-hidden rounded-[24px] shadow-[5px_7px_16px_rgba(0,0,0,0.45)] lg:rounded-[30px]">
                       <img
                         src={loc.homeCardImage}
                         alt={loc.name}
@@ -139,7 +184,7 @@ export function HomePage() {
       </section>
 
       {/* 4. Root Keeper */}
-      <section className="relative overflow-hidden py-24 lg:py-32">
+      <section className="relative overflow-hidden py-14 md:py-24 lg:py-32">
         <img
           src="/assets/home/rootkeeper-bg.png"
           alt=""
@@ -147,16 +192,65 @@ export function HomePage() {
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-black/45" />
-        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black to-transparent md:h-24" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black to-transparent md:h-24" />
 
-        <div className="relative z-10 mx-auto max-w-[1920px] px-6 lg:px-20 2xl:px-[200px]">
-          <h2 className="mb-10 text-3xl font-bold text-[#E4542E] sm:text-5xl 2xl:text-[64px] 2xl:leading-[70px]">
+        <div className="relative z-10 mx-auto max-w-[1920px] px-4 sm:px-6 lg:px-20 2xl:px-[200px]">
+          <h2 className="mb-8 text-center text-xl font-bold uppercase text-[#E4542E] sm:text-3xl lg:mb-10 lg:text-left lg:text-5xl lg:normal-case 2xl:text-[64px] 2xl:leading-[70px]">
             Root Keeper
           </h2>
 
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            {/* Character Portrait + White Circle Backdrop */}
+          {/* Mobile Compact Side-by-Side (4117:3) */}
+          <div className="grid grid-cols-12 items-center gap-3 sm:gap-6 lg:hidden">
+            <div className="col-span-5 flex justify-center">
+              <img
+                src="/assets/home/rootkeeper-char.png"
+                alt="Root Keeper"
+                className="w-full max-w-[200px] object-contain drop-shadow-2xl"
+              />
+            </div>
+
+            <div className="col-span-7 space-y-3 sm:space-y-4">
+              <p className="text-[11px] leading-relaxed text-white/95 sm:text-sm">
+                Root Keeper là danh xưng dành cho người mang sứ mệnh khôi phục sự sống
+                trên Trái Đất sau thảm họa môi trường. Là một con người bình thường, Root
+                Keeper không sở hữu sức mạnh phi thường mà có lòng tò mò, sự kiên trì và
+                niềm tin rằng thiên nhiên vẫn có thể hồi sinh.
+              </p>
+
+              <div className="flex items-center gap-3">
+                <img
+                  src="/assets/home/rootkeeper-thumb-1.png"
+                  alt="Root Keeper mặt trước"
+                  className="h-16 w-16 object-contain sm:h-24 sm:w-24"
+                />
+                <img
+                  src="/assets/home/rootkeeper-thumb-2.png"
+                  alt="Root Keeper mặt sau"
+                  className="h-16 w-16 object-contain sm:h-24 sm:w-24"
+                />
+              </div>
+
+              <div className="flex justify-end pt-1">
+                <Link
+                  to="/character"
+                  className="relative inline-flex h-9 w-32 items-center justify-center transition-transform hover:scale-105 sm:h-12 sm:w-44"
+                >
+                  <img
+                    src="/assets/home/btn-learn-more-shape.svg"
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-contain"
+                  />
+                  <span className="relative z-10 text-xs font-semibold text-black sm:text-base">
+                    TÌM HIỂU THÊM
+                  </span>
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop 2-Column Layout */}
+          <div className="hidden grid-cols-1 items-center gap-12 lg:grid lg:grid-cols-12">
             <div className="relative flex justify-center lg:col-span-5">
               <div className="relative w-full max-w-[520px]">
                 <div
@@ -175,7 +269,6 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Description + Thumbnails + CTA */}
             <div className="flex flex-col gap-10 lg:col-span-7">
               <p className="text-lg font-normal leading-relaxed text-white/95 sm:text-2xl lg:text-3xl 2xl:text-[32px] 2xl:leading-[64px]">
                 Root Keeper là danh xưng dành cho người mang sứ mệnh khôi phục sự sống
@@ -218,7 +311,7 @@ export function HomePage() {
       </section>
 
       {/* 5. Robot Showcase */}
-      <section className="relative overflow-hidden py-24 lg:py-32">
+      <section className="relative overflow-hidden py-14 md:py-24 lg:py-32">
         <img
           src="/assets/common/bg-dark-texture.png"
           alt=""
@@ -226,24 +319,49 @@ export function HomePage() {
           className="absolute inset-0 h-full w-full object-cover opacity-80"
         />
         <div className="relative z-10 mx-auto max-w-[1920px] px-4 sm:px-8 lg:px-14">
-          <h2 className="mb-16 px-4 font-poppins text-4xl font-bold text-[#E4542E] sm:text-5xl lg:px-16 2xl:mb-24 2xl:text-[64px]">
+          <h2 className="mb-10 px-4 text-center font-poppins text-xl font-bold uppercase text-[#E4542E] sm:text-3xl md:mb-16 md:text-left md:text-5xl md:normal-case lg:px-16 2xl:mb-24 2xl:text-[64px]">
             Robot
           </h2>
 
-          <div className="space-y-16 lg:space-y-24">
+          {/* Mobile Circular Badges (4117:3) */}
+          <div className="flex flex-col items-center gap-10 md:hidden">
+            {ROBOTS.map((robot) => (
+              <Link
+                key={robot.slug}
+                to={`/robot/${robot.slug}`}
+                style={{ backgroundColor: MOBILE_ROBOT_BG[robot.slug] ?? '#E8F4FA' }}
+                className="group flex h-[250px] w-[250px] flex-col items-center justify-center rounded-full p-5 shadow-2xl transition hover:scale-[1.03] sm:h-[290px] sm:w-[290px]"
+              >
+                <img
+                  src={robot.bannerImage}
+                  alt={robot.name}
+                  className="h-[68%] w-[86%] object-contain transition-transform duration-300 group-hover:scale-105"
+                />
+                <span
+                  className="mt-1 text-lg font-semibold sm:text-xl"
+                  style={{ color: robot.bannerTitleColor }}
+                >
+                  {robot.name}
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          {/* Desktop Slanted SVG Banners */}
+          <div className="hidden space-y-16 md:block lg:space-y-24">
             {ROBOTS.map((robot) => {
               const isTextLeft = robot.bannerAlign === 'left';
               return (
                 <Link
                   key={robot.slug}
                   to={`/robot/${robot.slug}`}
-                  className="group relative block mx-auto w-full max-w-[1745px]"
+                  className="group relative mx-auto block w-full max-w-[1745px]"
                 >
                   <div className="relative flex min-h-[190px] items-center sm:min-h-[280px] lg:min-h-[380px] 2xl:min-h-[520px]">
                     <img
                       src={robot.bannerSvg}
                       alt=""
-                      className="w-full h-auto object-contain drop-shadow-[1px_4px_8px_rgba(0,0,0,0.4)] transition-transform duration-300 group-hover:scale-[1.01]"
+                      className="h-auto w-full object-contain drop-shadow-[1px_4px_8px_rgba(0,0,0,0.4)] transition-transform duration-300 group-hover:scale-[1.01]"
                     />
 
                     {/* Robot Image */}
@@ -266,7 +384,7 @@ export function HomePage() {
                       }`}
                     >
                       <span
-                        className="block font-medium tracking-tight text-3xl sm:text-5xl md:text-6xl lg:text-7xl 2xl:text-[96px]"
+                        className="block text-3xl font-medium tracking-tight sm:text-5xl md:text-6xl lg:text-7xl 2xl:text-[96px]"
                         style={{ color: robot.bannerTitleColor }}
                       >
                         {robot.name}
@@ -307,7 +425,7 @@ export function HomePage() {
               Phiên bản demo PC (Windows 10/11 64-bit) đang được hoàn thiện. Đăng ký email
               để nhận link tải sớm nhất khi bản build chính thức phát hành.
             </p>
-            <div className="mb-6 rounded-2xl border border-white/10 bg-black/60 p-4 text-sm text-white/75 space-y-1.5">
+            <div className="mb-6 space-y-1.5 rounded-2xl border border-white/10 bg-black/60 p-4 text-sm text-white/75">
               <p>
                 <strong className="text-white">Hệ điều hành:</strong> Windows 10 / 11 (64-bit)
               </p>

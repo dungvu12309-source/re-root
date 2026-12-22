@@ -6,8 +6,8 @@ export function NewsPage() {
   const [selectedNews, setSelectedNews] = useState<NewsItem | null>(null);
 
   return (
-    <div className="bg-black text-white pt-32 pb-24 lg:pt-44 lg:pb-32">
-      <div className="mx-auto max-w-[989px] space-y-20 px-5 sm:px-8 lg:space-y-28">
+    <div className="bg-black text-white pt-24 pb-16 sm:pt-28 md:pt-32 lg:pt-44 lg:pb-32">
+      <div className="mx-auto max-w-[989px] space-y-12 px-5 sm:space-y-16 sm:px-8 lg:space-y-28">
         {NEWS_ITEMS.map((item) => {
           if (item.variant === 'welcome') {
             return (
@@ -17,7 +17,7 @@ export function NewsPage() {
                 className="group cursor-pointer"
               >
                 <div className="relative flex flex-col items-center">
-                  <div className="relative -mb-10 flex aspect-square w-[280px] items-end justify-center overflow-hidden rounded-full bg-white shadow-2xl sm:-mb-16 sm:w-[460px] lg:-mb-20 lg:w-[669px]">
+                  <div className="relative -mb-8 flex aspect-square w-[210px] items-end justify-center overflow-hidden rounded-full bg-white shadow-2xl sm:-mb-14 sm:w-[340px] md:w-[460px] lg:-mb-20 lg:w-[669px]">
                     <img
                       src={item.image}
                       alt={item.title}
@@ -25,8 +25,8 @@ export function NewsPage() {
                     />
                   </div>
 
-                  <div className="relative z-10 w-full rounded-full bg-white px-6 py-6 text-center shadow-2xl transition-transform duration-300 group-hover:scale-[1.01] sm:py-9 lg:py-11">
-                    <h2 className="text-xl font-bold leading-tight text-black sm:text-3xl lg:text-[44px]">
+                  <div className="relative z-10 w-full rounded-full bg-white px-5 py-4 text-center shadow-2xl transition-transform duration-300 group-hover:scale-[1.01] sm:py-7 lg:py-11">
+                    <h2 className="text-sm font-bold leading-tight text-black sm:text-2xl lg:text-[44px]">
                       {item.title}
                     </h2>
                   </div>
@@ -39,9 +39,9 @@ export function NewsPage() {
             <article
               key={item.id}
               onClick={() => setSelectedNews(item)}
-              className="group block w-full cursor-pointer overflow-hidden rounded-[32px] bg-white shadow-2xl transition-transform duration-300 hover:scale-[1.01] lg:rounded-[45px]"
+              className="group block w-full cursor-pointer overflow-hidden rounded-[24px] bg-white shadow-2xl transition-transform duration-300 hover:scale-[1.01] lg:rounded-[45px]"
             >
-              <div className="aspect-[986/600] w-full overflow-hidden rounded-[32px] lg:rounded-[46px]">
+              <div className="aspect-[986/600] w-full overflow-hidden rounded-[24px] lg:rounded-[46px]">
                 <img
                   src={item.image}
                   alt={item.title}
@@ -50,8 +50,8 @@ export function NewsPage() {
                   }`}
                 />
               </div>
-              <div className="px-6 py-7 text-center sm:py-9 lg:py-11">
-                <h2 className="text-xl font-bold leading-tight text-black sm:text-3xl lg:text-[44px]">
+              <div className="px-5 py-4 text-center sm:py-8 lg:py-11">
+                <h2 className="text-sm font-bold leading-tight text-black sm:text-2xl lg:text-[44px]">
                   {item.title}
                 </h2>
               </div>

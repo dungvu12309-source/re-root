@@ -34,13 +34,13 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 h-20 lg:h-24 2xl:h-[140px] bg-black/25 backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-[1920px] items-center justify-between px-6 lg:px-14 2xl:px-[101px]">
+    <header className="fixed top-0 left-0 right-0 z-50 h-14 sm:h-16 bg-black/90 md:h-20 md:bg-black/25 lg:h-24 2xl:h-[140px] backdrop-blur-md">
+      <div className="mx-auto flex h-full max-w-[1920px] items-center justify-between px-5 sm:px-6 lg:px-14 2xl:px-[101px]">
         <Link to="/" className="flex shrink-0 items-center" aria-label="RE-ROOT Trang chủ">
           <img
             src="/assets/common/logo-nav.png"
             alt="RE-ROOT"
-            className="h-10 w-auto object-contain lg:h-12 2xl:h-[67px]"
+            className="h-6 w-auto object-contain sm:h-8 md:h-10 lg:h-12 2xl:h-[67px]"
           />
         </Link>
 
@@ -116,7 +116,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Mở menu"
           aria-expanded={mobileOpen}
-          className="flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border border-white/20 text-white md:hidden"
+          className="flex h-9 w-9 cursor-pointer flex-col items-center justify-center gap-1.5 text-white md:hidden"
         >
           <span
             className={`h-0.5 w-5 bg-white transition-transform ${
@@ -137,21 +137,21 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-white/10 bg-black/95 px-6 py-4 backdrop-blur-md md:hidden">
-          <div className="flex flex-col gap-2">
+        <div className="border-t border-white/15 bg-black px-5 py-4 backdrop-blur-md md:hidden">
+          <div className="flex flex-col divide-y divide-white/10">
             {NAV_ITEMS.map((item) => {
               const isActive = item.match(pathname);
               if (item.label === 'Robot') {
                 return (
-                  <div key={item.to} className="flex flex-col gap-1">
+                  <div key={item.to} className="py-2">
                     <div
-                      className={`rounded-lg px-4 py-2.5 text-base font-semibold ${
+                      className={`rounded-lg px-4 py-2.5 text-base font-bold ${
                         isActive ? 'bg-[#E4542E] text-black' : 'text-white'
                       }`}
                     >
                       Robot
                     </div>
-                    <div className="ml-4 flex flex-col gap-1 border-l border-white/15 pl-3">
+                    <div className="mt-1 ml-4 flex flex-col gap-1 border-l border-white/15 pl-3">
                       {ROBOTS.map((robot) => (
                         <Link
                           key={robot.slug}
@@ -172,18 +172,19 @@ export function Navbar() {
               }
 
               return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setMobileOpen(false)}
-                  className={`rounded-lg px-4 py-2.5 text-base font-semibold ${
-                    isActive
-                      ? 'bg-[#E4542E] text-black'
-                      : 'text-white hover:bg-white/10'
-                  }`}
-                >
-                  {item.label}
-                </Link>
+                <div key={item.to} className="py-1.5">
+                  <Link
+                    to={item.to}
+                    onClick={() => setMobileOpen(false)}
+                    className={`block rounded-lg px-4 py-2.5 text-base font-bold ${
+                      isActive
+                        ? 'bg-[#E4542E] text-black'
+                        : 'text-white hover:bg-white/10'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </div>
               );
             })}
           </div>

@@ -39,7 +39,7 @@ export function RegisterPage() {
   }
 
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-black px-4 pt-28 pb-20 lg:pt-36">
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-black px-4 pt-20 pb-14 sm:pt-28 sm:pb-20 lg:pt-36">
       <img
         src="/assets/register/register-bg-7bd9ef.png"
         alt=""
@@ -53,7 +53,7 @@ export function RegisterPage() {
         <div className="relative z-10 w-full max-w-[540px] overflow-hidden rounded-3xl border border-white/15 bg-black/80 shadow-[0_24px_80px_rgba(0,0,0,0.75)] backdrop-blur-xl">
           <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-[#E4542E] to-transparent" />
 
-          <div className="px-7 py-10 sm:px-12 sm:py-12">
+          <div className="px-5 py-8 sm:px-12 sm:py-12">
             <img
               src="/assets/common/logo-nav.png"
               alt="RE-ROOT"
