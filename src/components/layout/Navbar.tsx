@@ -34,17 +34,17 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 h-14 sm:h-16 bg-black/90 md:h-20 md:bg-black/25 lg:h-24 2xl:h-[140px] backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-[1920px] items-center justify-between px-5 sm:px-6 lg:px-14 2xl:px-[101px]">
+    <header className="fixed top-0 left-0 right-0 z-50 h-14 bg-black/90 md:h-16 md:bg-black/25 lg:h-[72px] backdrop-blur-md">
+      <div className="mx-auto flex h-full max-w-[1920px] items-center justify-between px-5 sm:px-6 lg:px-12 2xl:px-[80px]">
         <Link to="/" className="flex shrink-0 items-center" aria-label="RE-ROOT Trang chủ">
           <img
             src="/assets/common/logo-nav.png"
             alt="RE-ROOT"
-            className="h-6 w-auto object-contain sm:h-8 md:h-10 lg:h-12 2xl:h-[67px]"
+            className="h-6 w-auto object-contain sm:h-7 md:h-8 lg:h-9"
           />
         </Link>
 
-        <nav className="hidden h-full items-stretch md:flex md:gap-2 lg:gap-5 xl:gap-8 2xl:gap-12">
+        <nav className="hidden h-full items-stretch md:flex md:gap-1 lg:gap-3 xl:gap-6">
           {NAV_ITEMS.map((item) => {
             const isActive = item.match(pathname);
 
@@ -61,7 +61,7 @@ export function Navbar() {
                     type="button"
                     onClick={() => setRobotOpen((prev) => !prev)}
                     aria-expanded={robotOpen}
-                    className={`flex h-full cursor-pointer items-center justify-center px-4 lg:px-6 2xl:w-[190px] font-bold text-base lg:text-lg xl:text-xl 2xl:text-2xl whitespace-nowrap transition-colors ${
+                    className={`flex h-full cursor-pointer items-center justify-center px-4 lg:px-5 2xl:w-[140px] font-bold text-sm lg:text-base xl:text-lg whitespace-nowrap transition-colors ${
                       isActive
                         ? 'bg-[#E4542E] text-black'
                         : 'text-white hover:text-[#E4542E]'
@@ -71,7 +71,7 @@ export function Navbar() {
                   </button>
 
                   {robotOpen && (
-                    <div className="absolute left-0 top-full w-[200px] bg-black shadow-2xl border-t border-white/10">
+                    <div className="absolute left-0 top-full w-[170px] bg-black shadow-2xl border-t border-white/10">
                       {ROBOTS.map((robot) => {
                         const isRobotActive = pathname === `/robot/${robot.slug}`;
                         return (
@@ -79,7 +79,7 @@ export function Navbar() {
                             key={robot.slug}
                             to={`/robot/${robot.slug}`}
                             onClick={() => setRobotOpen(false)}
-                            className={`flex h-[72px] 2xl:h-[90px] w-full items-center justify-center px-4 text-center text-lg lg:text-xl 2xl:text-2xl font-medium transition-colors ${
+                            className={`flex h-12 w-full items-center justify-center px-4 text-center text-sm lg:text-base font-medium transition-colors ${
                               isRobotActive
                                 ? 'bg-white/10 text-[#E4542E]'
                                 : 'text-white hover:bg-[#E4542E] hover:text-black'
@@ -99,7 +99,7 @@ export function Navbar() {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`flex h-full items-center justify-center px-4 lg:px-6 2xl:w-[190px] font-bold text-base lg:text-lg xl:text-xl 2xl:text-2xl whitespace-nowrap transition-colors ${
+                className={`flex h-full items-center justify-center px-4 lg:px-5 2xl:w-[140px] font-bold text-sm lg:text-base xl:text-lg whitespace-nowrap transition-colors ${
                   isActive
                     ? 'bg-[#E4542E] text-black'
                     : 'text-white hover:text-[#E4542E]'
